@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker deployment artifacts
+ragflow-logs/
+*.log
+
+# Generated configs (contain secrets)
+config/generated/
+*.generated.yaml
+*.generated.env
+
+# Secrets
+.env.local
+.env.production
+*.pem
+*.key

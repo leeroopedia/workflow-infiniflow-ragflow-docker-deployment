@@ -1,0 +1,59 @@
+# RAGFlow Docker Deployment Configuration
+# ==========================================
+# This file defines the default deployment parameters.
+# Override any value via environment variables or CLI flags.
+
+deployment:
+  # Docker Compose project directory (where docker-compose.yml lives)
+  # Set this to the path of your RAGFlow clone's docker/ directory
+  compose_dir: "./ragflow/docker"
+
+  # Docker Compose file (relative to compose_dir)
+  compose_file: "docker-compose.yml"
+
+  # Document engine: elasticsearch | infinity | oceanbase | opensearch | seekdb
+  doc_engine: "elasticsearch"
+
+  # Device mode: cpu | gpu
+  device: "cpu"
+
+  # RAGFlow Docker image tag
+  image: "infiniflow/ragflow:v0.24.0"
+
+server:
+  # RAGFlow API server
+  api_host: "localhost"
+  api_port: 9380
+
+  # Web UI
+  web_http_port: 80
+  web_https_port: 443
+
+services:
+  elasticsearch:
+    host: "localhost"
+    port: 1200
+    password: ""  # Set via ELASTIC_PASSWORD env var
+
+  mysql:
+    host: "localhost"
+    port: 5455  # Exposed port on host (maps to container 3306)
+
+  minio:
+    host: "localhost"
+    api_port: 9000
+    console_port: 9001
+
+  redis:
+    host: "localhost"
+    port: 6379
+
+health_check:
+  # Timeout in seconds for each health check request
+  timeout: 10
+
+  # Number of retries before declaring a service unhealthy
+  retries: 30
+
+  # Delay in seconds between retries
+  retry_delay: 5
